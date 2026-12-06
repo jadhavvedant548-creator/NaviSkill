@@ -1,0 +1,6 @@
+tests/
+docs/
+tools/
+local-server.cjs
+*.txt
+.env*
