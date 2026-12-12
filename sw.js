@@ -1,6 +1,6 @@
-const CACHE='naviskill-phase83-audit-v1';
-const CORE=['./','./index.html','./problem.html','./community.html','./learn.html','./practice.html','./quiz.html','./progress.html','./NaviSkill_Offline.html','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE);await Promise.all(['mr','hi','en'].flatMap(l=>['home','problem','community','learn','practice','quiz-zone','achievements'].map(async k=>{try{const u='/audio/'+l+'-'+k+'.wav';const r=await fetch(u);if(r.ok&&r.headers.get('content-type')?.includes('audio/'))await c.put(u,r)}catch{}})))}).then(()=>self.skipWaiting())));
+const CACHE='naviskill-phase108-7e61d2b5af';
+const CORE=["./progress.html", "./community.html", "./learn.html", "./quiz.html", "./problem.html", "./index.html", "./practice.html", "./manifest.webmanifest", "./icon.svg", "./assets/06af19b8c6c2282c.js", "./assets/08677bdcd8fa8a60.js", "./assets/15b89ae2b5751a9b.webp", "./assets/1a4c6177847bab92.css", "./assets/243cf007622182aa.js", "./assets/24e432d9a1793830.css", "./assets/251c169a97625823.css", "./assets/25def539ec26d1a9.webp", "./assets/27de23169c82aa1f.js", "./assets/41301f8ce604628d.js", "./assets/44c72ea352ae18f1.webp", "./assets/49b3a5e78cedfce2.js", "./assets/51ca8317ea69299b.js", "./assets/5761efe94e52441d.js", "./assets/7d07a636e9264689.css", "./assets/7fb4c9b6c8734021.css", "./assets/84f29d1694709601.css", "./assets/8c34f74825096923.css", "./assets/992bfd5e579f8085.webp", "./assets/a3dab5d5b46a1e82.css", "./assets/a629b3ee1ac5c234.js", "./assets/b0c271166a9da0d6.css", "./assets/b1dfde1ba0b3cbc3.webp", "./assets/cb8b30fa965d3ffd.js", "./assets/d1b37249f42f998d.css", "./assets/d66091731ea08a3d.webp", "./assets/ea60f3cc0423016c.js", "./assets/ede70d279686e6e9.js", "./assets/eng.bin", "./assets/f2544279956aadf1.js", "./assets/f846ccf8f99e9efc.js", "./assets/fee684068c0335bc.css", "./assets/ff8fdf0407cb6bba.webp", "./assets/hin.bin", "./assets/mar.bin", "./assets/reader.js"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('naviskill-')&&k!==CACHE&&k!=='naviskill-audio-v1').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
@@ -9,7 +9,6 @@ self.addEventListener('fetch',e=>{
   const page=u.pathname==='/'?'./index.html':'.'+u.pathname;if(!CORE.includes(page)||!page.endsWith('.html'))return;
   e.respondWith((async()=>{const cache=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.status>=500){const saved=await cache.match(page);if(saved)return saved;}if(r.ok&&r.headers.get('content-type')?.includes('text/html')){try{await cache.put(page,r.clone())}catch{}}return r}catch{return await cache.match(page)||Response.error()}})());return;
  }
- if(/^\/audio\/(mr|hi|en)-(home|problem|community|learn|practice|quiz-zone|achievements)\.wav$/.test(u.pathname)){e.respondWith((async()=>{const c=await caches.open(CACHE);const r=await c.match(u.pathname);if(r)return r;const fresh=await fetch(u.pathname);if(fresh.ok&&fresh.headers.get('content-type')?.includes('audio/'))await c.put(u.pathname,fresh.clone());return fresh})());return;}
  if(!CORE.some(p=>new URL(p,self.registration.scope).pathname===u.pathname))return;
  e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));
 });
