@@ -1,0 +1,28 @@
+
+html body{background:#eff0f1;color:#132237}
+html body .topbar{background:#132237!important;border-bottom:2px solid #c19d43}
+html body .hero,html body .p51-route-heading{background:linear-gradient(115deg,#132237,#1f376a)!important;border:1px solid #c19d43!important;border-radius:20px;box-shadow:0 12px 30px #13223724}
+html body .hero .hero-visual{background:transparent!important;box-shadow:none!important}
+html body .hero .p53-hero{border-radius:16px;max-height:none;object-fit:contain}
+html body .p53-route-art{max-height:340px;object-fit:contain;border:1px solid #c19d43;border-radius:14px}
+html body:not(.dark-theme) :is(.p51-card,.p51-extra-practice,.city-site,.p51-purpose){background:#fff!important;border-color:#c19d4366!important}
+html body.dark-theme{background:#0b1423!important;color:#eff0f1}
+html body.dark-theme :is(.p51-card,.p51-extra-practice,.p51-purpose){background:#132237!important;border-color:#c19d4388!important}
+html body .p51-route-heading{grid-template-columns:minmax(0,1fr) minmax(0,55%)}
+@media(max-width:720px){html body .p51-route-heading{grid-template-columns:1fr}html body .p53-route-art{grid-column:1;grid-row:auto;max-height:none}}
+@media print{html body .p53-route-art,html body .p53-hero{display:none!important}}
+
+/* Phase 7.7: unified borderless visual treatment */
+html body #p52VoiceNote{display:none!important}
+html body .topbar{border-bottom:0!important}
+html body .hero,html body .p51-route-heading{border:0!important;background:linear-gradient(115deg,#132237,#1f376a)!important;overflow:hidden}
+html body .p51-route-heading{grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:24px;row-gap:12px}
+html body .p51-route-heading h1{align-self:end;margin:0!important}
+html body .p51-route-heading p{align-self:start;margin:0!important}
+html body .p53-route-art{border:0!important;background:transparent!important;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;max-height:none;border-radius:16px;align-self:center}
+html body .hero .p53-hero{border:0!important;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+html body :is(.p51-purpose,.p51-card,.p51-extra-practice,.city-site){border-color:#3a73b333!important}
+@media(max-width:720px){html body .p51-route-heading{grid-template-columns:1fr;grid-template-rows:auto auto auto}html body .p53-route-art{grid-column:1;grid-row:3}}
+
+/* Phase 7.8: preserve complete artwork, including labels. */
+html body .p53-route-art,html body .hero .p53-hero{aspect-ratio:auto!important;object-fit:contain!important;height:auto!important;max-height:none!important;width:100%!important;}

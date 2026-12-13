@@ -1,6 +1,5 @@
-tests/
-docs/
-tools/
-local-server.cjs
+local.cjs
+Start-Windows.cmd
 *.txt
 .env*
+tests/
