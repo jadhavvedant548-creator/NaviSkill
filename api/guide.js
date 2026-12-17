@@ -50,6 +50,8 @@ module.exports=async function(req,res){
   if(!['Kore','Puck'].includes(chosen))return fail(400);
   const speechModel=(process.env.GEMINI_TTS_MODEL||'gemini-3.8-flash-lite-tts').trim();
   if(body.provider!==undefined&&!['sarvam','gemini'].includes(body.provider))return fail(400);
+   if(body.requireSarvam!==undefined&&(typeof body.requireSarvam!=='boolean'||(body.requireSarvam&&body.provider!=='sarvam')))return fail(400);
+   const strictSarvam=body.requireSarvam===true;
   if(body.format!==undefined&&!['mp3','wav'].includes(body.format))return fail(400);
   if(!await budget('speech'))return;
   const sarvamKey=(process.env.SARVAM_API_KEY||'').trim(), format=body.format||'mp3';
@@ -58,8 +60,9 @@ module.exports=async function(req,res){
     const [language_code,speaker]=sarvamVoices[language];
     const r=await fetch('https://api.sarvam.ai/text-to-speech',{method:'POST',headers:{'api-subscription-key':sarvamKey,'Content-Type':'application/json'},body:JSON.stringify({text,language_code,model:'bulbul:v4-flash',speaker,pace:0.9,pitch:0,loudness:1,speech_sample_rate:24000,output_audio_codec:format,enable_preprocessing:true}),redirect:'error',signal:AbortSignal.timeout(12000)});
     if(r.ok){const data=await r.json(),encoded=data.audios?.[0];if(typeof encoded==='string'&&encoded.length<=5300000){const audio=Buffer.from(encoded,'base64');if(validAudio(audio,format)){res.setHeader('Content-Type',format==='wav'?'audio/wav':'audio/mpeg');res.setHeader('X-Navi-Voice-Provider','sarvam');return res.status(200).send(audio);}}diagnostic('sarvam_bad_audio');}else diagnostic('sarvam_http',r.status);
-   }else diagnostic('sarvam_char_cap');}catch(e){diagnostic(e.naviCode||'sarvam_unavailable');}
+   }else{diagnostic('sarvam_char_cap');if(strictSarvam)return fail(429)}}catch(e){diagnostic(e.naviCode||'sarvam_unavailable');}
   }
+  if(strictSarvam)return fail(process.env.NAVISKILL_SARVAM_ENABLED==='true'&&sarvamKey?502:503);
   if(!key||!/^gemini-[a-zA-Z0-9.-]+$/.test(speechModel))return fail(503);
   const payload={model:speechModel,input:[{type:'user_input',content:[{type:'text',text,annotations:[{type:'speech_metadata',style:'Read verbatim, clearly and calmly, using natural '+voice+' pronunciation.'}]}]}],response_format:{type:'audio',mime_type:'audio/wav'},generation_config:{speech_config:[{voice:chosen}]},store:false};
   try{
